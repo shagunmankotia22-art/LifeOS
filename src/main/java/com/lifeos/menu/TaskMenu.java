@@ -3,8 +3,6 @@ package com.lifeos.menu;
 
 import com.lifeos.model.Task;
 import com.lifeos.service.TaskService;
-import com.lifeos.utilities.FileManager;
-import com.lifeos.utilities.DatabaseBackup;
 
 import java.sql.Date;
 import java.util.List;
@@ -13,8 +11,6 @@ import java.util.Scanner;
 public class TaskMenu {
 
     private final TaskService taskService = new TaskService();
-    private final FileManager fileManager = new FileManager();
-    private final DatabaseBackup databaseBackup = new DatabaseBackup();
     private final Scanner sc;
 
     public TaskMenu(Scanner sc) {
@@ -34,11 +30,7 @@ public class TaskMenu {
             System.out.println("6. Search Tasks");
             System.out.println("7. Filter Tasks");
             System.out.println("8. Sort Tasks");
-            System.out.println("9. Export Tasks to CSV");
-            System.out.println("10. Import Tasks from CSV");
-            System.out.println("11. Back");
-            System.out.println("12. Export Productivity Report");
-            System.out.println("13. Database Backup");
+            System.out.println("9. Back");
 
             System.out.print("Enter choice: ");
 
@@ -61,22 +53,16 @@ public class TaskMenu {
                 case 6 -> searchTasks(userId);
                 case 7 -> filterTasks(userId);
                 case 8 -> sortTasks(userId);
-                case 9 -> exportTasks(userId);
-                case 10 -> importTasks(userId);
 
-                case 11 -> {
+                case 9 -> {
                     return;
                 }
-
-                case 12 -> exportProductivityReport(userId);
-                case 13 -> createDatabaseBackup();
 
                 default -> System.out.println("Invalid choice.");
             }
         }
     }
 
-    // 1. Create Task
     private void createTask(int userId) {
 
         System.out.print("Title: ");
@@ -107,7 +93,6 @@ public class TaskMenu {
         }
     }
 
-    // 2. Update Task
     private void updateTask(int userId) {
 
         System.out.print("Enter Task ID: ");
@@ -144,7 +129,6 @@ public class TaskMenu {
         }
     }
 
-    // 3. Delete Task
     private void deleteTask(int userId) {
 
         System.out.print("Enter Task ID: ");
@@ -157,7 +141,6 @@ public class TaskMenu {
         }
     }
 
-    // 4. Mark Task Completed
     private void markCompleted(int userId) {
 
         System.out.print("Enter Task ID: ");
@@ -170,7 +153,6 @@ public class TaskMenu {
         }
     }
 
-    // 5. Search Tasks
     private void searchTasks(int userId) {
 
         System.out.print("Enter keyword: ");
@@ -179,7 +161,6 @@ public class TaskMenu {
         displayTasks(taskService.searchTasks(userId, keyword));
     }
 
-    // 6. Filter Tasks
     private void filterTasks(int userId) {
 
         System.out.println("1. Filter by Status");
@@ -207,7 +188,6 @@ public class TaskMenu {
         }
     }
 
-    // 7. Sort Tasks
     private void sortTasks(int userId) {
 
         System.out.println("1. Sort by Deadline");
@@ -229,50 +209,6 @@ public class TaskMenu {
         }
     }
 
-    // 8. Export Tasks to CSV
-    private void exportTasks(int userId) {
-
-        List<Task> tasks = taskService.viewTasks(userId);
-
-        if (tasks.isEmpty()) {
-            System.out.println("No tasks available to export.");
-            return;
-        }
-
-        String filePath = "tasks_user_" + userId + ".csv";
-
-        if (fileManager.exportTasksToCSV(tasks, filePath)) {
-            System.out.println("CSV file saved as: " + filePath);
-        }
-    }
-
-    // 9. Import Tasks from CSV
-    private void importTasks(int userId) {
-
-        System.out.print("Enter CSV file path: ");
-        String filePath = sc.nextLine();
-
-        fileManager.importTasksFromCSV(filePath, userId);
-    }
-
-    // 10. Export Productivity Report
-    private void exportProductivityReport(int userId) {
-
-        String filePath = "productivity_report_user_" + userId + ".txt";
-
-        if (fileManager.exportProductivityReport(userId, filePath)) {
-            System.out.println("Report saved successfully!");
-            System.out.println("File name: " + filePath);
-        }
-    }
-
-    // 11. Create Database Backup
-    private void createDatabaseBackup() {
-
-        databaseBackup.createBackup();
-    }
-
-    // 12. Display Tasks
     private void displayTasks(List<Task> tasks) {
 
         if (tasks.isEmpty()) {
