@@ -3,7 +3,6 @@ package com.lifeos.menu;
 
 import com.lifeos.model.Task;
 import com.lifeos.service.TaskService;
-
 import java.sql.Date;
 import java.util.List;
 import java.util.Scanner;
@@ -27,10 +26,8 @@ public class TaskMenu {
             System.out.println("3. Update Task");
             System.out.println("4. Delete Task");
             System.out.println("5. Mark Task Completed");
-            System.out.println("6. Search Tasks");
-            System.out.println("7. Filter Tasks");
-            System.out.println("8. Sort Tasks");
-            System.out.println("9. Back");
+            System.out.println("6. Sort Tasks");
+            System.out.println("7. Back");
 
             System.out.print("Enter choice: ");
 
@@ -44,20 +41,15 @@ public class TaskMenu {
             }
 
             switch (choice) {
-
                 case 1 -> createTask(userId);
                 case 2 -> displayTasks(taskService.viewTasks(userId));
                 case 3 -> updateTask(userId);
                 case 4 -> deleteTask(userId);
                 case 5 -> markCompleted(userId);
-                case 6 -> searchTasks(userId);
-                case 7 -> filterTasks(userId);
-                case 8 -> sortTasks(userId);
-
-                case 9 -> {
+                case 6 -> sortTasks(userId);
+                case 7 -> {
                     return;
                 }
-
                 default -> System.out.println("Invalid choice.");
             }
         }
@@ -153,57 +145,18 @@ public class TaskMenu {
         }
     }
 
-    private void searchTasks(int userId) {
-
-        System.out.print("Enter keyword: ");
-        String keyword = sc.nextLine();
-
-        displayTasks(taskService.searchTasks(userId, keyword));
-    }
-
-    private void filterTasks(int userId) {
-
-        System.out.println("1. Filter by Status");
-        System.out.println("2. Filter by Priority");
-
-        System.out.print("Enter choice: ");
-        int choice = Integer.parseInt(sc.nextLine());
-
-        if (choice == 1) {
-
-            System.out.print("Status (PENDING/IN_PROGRESS/COMPLETED): ");
-            String status = sc.nextLine().toUpperCase();
-
-            displayTasks(taskService.filterByStatus(userId, status));
-
-        } else if (choice == 2) {
-
-            System.out.print("Priority (HIGH/MEDIUM/LOW): ");
-            String priority = sc.nextLine().toUpperCase();
-
-            displayTasks(taskService.filterByPriority(userId, priority));
-
-        } else {
-            System.out.println("Invalid choice.");
-        }
-    }
-
     private void sortTasks(int userId) {
 
         System.out.println("1. Sort by Deadline");
         System.out.println("2. Sort by Priority");
-
         System.out.print("Enter choice: ");
+
         int choice = Integer.parseInt(sc.nextLine());
 
         if (choice == 1) {
-
             displayTasks(taskService.sortByDeadline(userId));
-
         } else if (choice == 2) {
-
             displayTasks(taskService.sortByPriority(userId));
-
         } else {
             System.out.println("Invalid choice.");
         }
@@ -219,7 +172,6 @@ public class TaskMenu {
         System.out.println("\nID | Title | Priority | Status | Due Date");
 
         for (Task task : tasks) {
-
             System.out.println(
                     task.getTaskId() + " | " +
                     task.getTitle() + " | " +

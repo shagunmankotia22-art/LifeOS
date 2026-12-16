@@ -10,7 +10,6 @@ import java.util.List;
 
 public class TaskDAO {
 
-    // 1. Create a new task
     public boolean createTask(Task task) {
 
         String sql = "INSERT INTO tasks "
@@ -35,7 +34,6 @@ public class TaskDAO {
         }
     }
 
-    // 2. Get all tasks of a user
     public List<Task> getTasksByUser(int userId) {
 
         List<Task> tasks = new ArrayList<>();
@@ -59,7 +57,6 @@ public class TaskDAO {
         return tasks;
     }
 
-    // 3. Update a task
     public boolean updateTask(Task task) {
 
         String sql = "UPDATE tasks SET title = ?, description = ?, "
@@ -85,7 +82,6 @@ public class TaskDAO {
         }
     }
 
-    // 4. Delete a task
     public boolean deleteTask(int taskId, int userId) {
 
         String sql = "DELETE FROM tasks "
@@ -105,66 +101,6 @@ public class TaskDAO {
         }
     }
 
-    // 5. Search tasks
-    public List<Task> searchTasks(int userId, String keyword) {
-
-        List<Task> tasks = new ArrayList<>();
-
-        String sql = "SELECT * FROM tasks WHERE user_id = ? "
-                + "AND (title LIKE ? OR description LIKE ?)";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, userId);
-            ps.setString(2, "%" + keyword + "%");
-            ps.setString(3, "%" + keyword + "%");
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    tasks.add(mapTask(rs));
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return tasks;
-    }
-
-    // 6. Filter tasks
-    public List<Task> filterTasks(int userId, String column, String value) {
-
-        List<Task> tasks = new ArrayList<>();
-
-        if (!column.equals("status") && !column.equals("priority")) {
-            return tasks;
-        }
-
-        String sql = "SELECT * FROM tasks WHERE user_id = ? AND "
-                + column + " = ?";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, userId);
-            ps.setString(2, value);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    tasks.add(mapTask(rs));
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return tasks;
-    }
-
-    // 7. Sort tasks
     public List<Task> sortTasks(int userId, String sortBy) {
 
         List<Task> tasks = new ArrayList<>();
@@ -194,7 +130,6 @@ public class TaskDAO {
         return tasks;
     }
 
-    // 8. Mark task as completed and save completion date
     public boolean markCompleted(int taskId, int userId) {
 
         String sql = "UPDATE tasks SET status = 'COMPLETED', "
@@ -215,7 +150,6 @@ public class TaskDAO {
         }
     }
 
-    // 9. Get tasks completed this week (Monday to today)
     public int getWeeklyCompletedTasks(int userId) {
 
         String sql = "SELECT COUNT(*) FROM tasks "
@@ -243,7 +177,6 @@ public class TaskDAO {
         return 0;
     }
 
-    // 10. Convert database record into Task object
     private Task mapTask(ResultSet rs) throws SQLException {
 
         return new Task(
